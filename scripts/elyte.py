@@ -118,11 +118,10 @@ function elyFigs(q){
  const dc=`<div class="v rx ey-pd ey-dc"><span class="lb px-t">${T.dc[0]}</span><div class="g">${T.dc[1].map(r=>`<div class="c"><em>${r[0]}</em><b>${r[1]}</b><p>${r[2]}</p></div>`).join('')}</div></div>`;
  const f=[
   EV(M.hero,'870/760',a[0],1), intro,
-  ECHAP('01 / 05',C[1]), pb, pc,
-  ECHAP('02 / 05',C[2]), EIMG(M.trio,'1305/975',a[15]), EV(M.profil,'870/760',a[13],1),
-  ECHAP('03 / 05',C[3]), EIMG(M.faceaface,'1305/870',a[16]), EV(M.duel,'870/620',a[17]), EV(M.trophees,'870/760',a[23],1), EIMG(M['duo-trophees'],'1305/975',a[24]), EIMG(M['duo-events'],'1305/975',a[25]), EIMG(M.stories,'1305/1140',a[18]), EIMG(M.playoffs,'1305/1140',a[20]),
-  ECHAP('04 / 05',C[4]), dc, EIMG(M['duo-absences'],'1305/975',a[26]),
-  ECHAP('05 / 05',C[0]), EIMG(M.mur,'1305/979',a[1]), EIMG(M['logo-embleme'],'1305/978',a[2]), EIMG(M['logo-construction'],'1305/978',a[3]), EIMG(M['logo-versions'],'1305/978',a[4]), EIMG(M['logo-couleurs'],'1305/978',a[5]), EIMG(M.badge,'1305/979',a[6]), EIMG(M.sticker,'1305/979',a[7]), EIMG(M.affiche,'1305/1140',a[8]), EV(M.couleurs,'870/560',a[9]), EIMG(M.typo,'1305/930',a[10]), res, vb
+  ECHAP('01 / 04',C[2]), EIMG(M.trio,'1305/975',a[15]), EV(M.profil,'870/760',a[13],1),
+  ECHAP('02 / 04',C[3]), EIMG(M.faceaface,'1305/870',a[16]), EV(M.duel,'870/620',a[17]), EV(M.trophees,'870/760',a[23],1), EIMG(M['duo-trophees'],'1305/975',a[24]), EIMG(M['duo-events'],'1305/975',a[25]), EIMG(M.stories,'1305/1140',a[18]), EIMG(M.playoffs,'1305/1140',a[20]),
+  ECHAP('03 / 04',C[4]), dc, EIMG(M['duo-absences'],'1305/975',a[26]),
+  ECHAP('04 / 04',C[0]), EIMG(M.mur,'1305/979',a[1]), EIMG(M['logo-embleme'],'1305/978',a[2]), EIMG(M['logo-construction'],'1305/978',a[3]), EIMG(M['logo-versions'],'1305/978',a[4]), EIMG(M['logo-couleurs'],'1305/978',a[5]), EIMG(M.badge,'1305/979',a[6]), EIMG(M.sticker,'1305/979',a[7]), EIMG(M.affiche,'1305/1140',a[8]), EV(M.couleurs,'870/560',a[9]), EIMG(M.typo,'1305/930',a[10]), res, vb
  ];
  return f.map(x=>[x,'']);
 }

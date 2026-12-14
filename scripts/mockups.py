@@ -40,7 +40,7 @@ for p, n, fr, en in L:
 
 JS = '''/* Mockups Photoshop : scripts/mockups.py */
 const MKP=%s;
-const MKAT={eres:[0,5],elyte:[20,26,27,29]};/* positions explicites (index de la figure avant laquelle insérer) */
+const MKAT={eres:[0,5],elyte:[17,23,24,26]};/* positions explicites (index de la figure avant laquelle insérer) */
 function mkAdd(q,f){const m=MKP[q.x];if(!m)return f;const o=f.slice(),n=m.length;if(MKAT[q.x]){const L=m.map(x=>[`<div class="v rx px mk" style="aspect-ratio:${x[1]}"><img src="${x[0]}" alt="${lang==='en'?x[3]:x[2]}" loading="lazy"></div>`,'']);MKAT[q.x].map((p,k)=>[p,L[k]]).sort((a,b)=>b[0]-a[0]).forEach(([p,x])=>o.splice(p,0,x));return o}
  m.map((x,k)=>[`<div class="v rx px mk" style="aspect-ratio:${x[1]}"><img src="${x[0]}" alt="${lang==='en'?x[3]:x[2]}" loading="lazy"></div>`,'']).forEach((x,k)=>{o.splice(Math.min(o.length,Math.round((k+1)*f.length/(n+1))+k),0,x)});return o}
 /* fin mockups */
