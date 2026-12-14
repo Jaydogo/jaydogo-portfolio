@@ -98,15 +98,19 @@ CSS = r'''<style id="pm-css">
 .pm .pm-c.k b{margin-top:clamp(36px,4.4vw,64px)}
 .pm .pm-c:not(.k) b{margin-top:0}
 .pm .pm-c:not(.k) p{margin-top:18px}
+.pm .pm-ap{margin:clamp(22px,3vw,36px) clamp(24px,4vw,52px) 0;padding:clamp(24px,3.2vw,44px);background:var(--pmc);color:var(--pmo);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,1.4vw,18px);width:auto!important}
+.pm .pm-ap span{font:400 11px/1 "DM Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.pm .pm-ap p{margin:0;max-width:34ch;font:600 clamp(19px,2.4vw,34px)/1.22 Archivo,system-ui,sans-serif;font-stretch:108%;letter-spacing:-.02em}
+@media (min-width:900px){.pm .pm-ap{grid-template-columns:minmax(140px,.28fr) minmax(0,1fr);align-items:start}.pm .pm-ap span{padding-top:.7em}}
 @media (max-width:899px){.pm .pm-c{flex-basis:82%}.pm .pm-a{display:none}.pm .pm-n i{opacity:.7}}
 </style>
 '''
 
 JS = r'''/* Le problème, la méthode : un module par projet, inséré après l'intro (pmAdd autour du choix des figures). */
 const PM=__PM__,PML=__LB__;
-function pmFig(q){const d=PM[q.x];if(!d)return null;const T=d[lang]||d.fr,L=PML[lang]||PML.fr,n=3+T.me.length;
+function pmFig(q){const d=PM[q.x];if(!d)return null;const T=d[lang]||d.fr,L=PML[lang]||PML.fr,li=T.me.findIndex(m=>/^(Ce qu|What we learned)/.test(m[0])),ap=li<0?null:T.me[li],me=T.me.filter((m,k)=>k!==li),n=3+me.length;
  const ar=(k,lb)=>`<button type="button" class="pm-a" data-d="${k}" aria-label="${lb}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${k<0?'M10 3L5 8l5 5':'M6 3l5 5-5 5'}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`;
- return `<div class="v rx pm" style="--pmc:${q.c};--pmo:${q.on||'#fff'}"><div class="pm-i"><div class="pm-h"><span>${L.t}</span><div class="pm-n"><i>1 / ${n}</i>${ar(-1,L.prev)}${ar(1,L.next)}</div></div><div class="pm-t" tabindex="0">${T.pb.map((t,k)=>`<div class="pm-c"><b>${L.pb[k]}</b><p>${t}</p></div>`).join('')}${T.me.map((m,k)=>`<div class="pm-c k"><em>${L.me}</em><i>0${k+1}</i><b>${m[0]}</b><p>${m[1]}</p></div>`).join('')}</div></div></div>`}
+ return `<div class="v rx pm" style="--pmc:${q.c};--pmo:${q.on||'#fff'}"><div class="pm-i"><div class="pm-h"><span>${L.t}</span><div class="pm-n"><i>1 / ${n}</i>${ar(-1,L.prev)}${ar(1,L.next)}</div></div>${ap?`<div class="pm-ap"><span>${ap[0]}</span><p>${ap[1]}</p></div>`:''}<div class="pm-t" tabindex="0">${T.pb.map((t,k)=>`<div class="pm-c"><b>${L.pb[k]}</b><p>${t}</p></div>`).join('')}${me.map((m,k)=>`<div class="pm-c k"><em>${L.me}</em><i>0${k+1}</i><b>${m[0]}</b><p>${m[1]}</p></div>`).join('')}</div></div></div>`}
 function pmAdd(q,f){const h=pmFig(q);if(!h)return f;const o=f.slice();let i=o.findIndex(x=>/class="[^"]*-intro/.test(x[0]));i=i<0?Math.min(2,o.length):i+1;o.splice(i,0,[h,'']);return o}
 document.addEventListener('click',e=>{const b=e.target.closest('.pm-a');if(!b)return;const t=b.closest('.pm').querySelector('.pm-t'),c=t.querySelector('.pm-c');t.scrollBy({left:(c.offsetWidth+8)*+b.dataset.d,behavior:'smooth'})});
 document.addEventListener('scroll',e=>{const t=e.target;if(!(t instanceof Element)||!t.classList.contains('pm-t'))return;const m=t.closest('.pm'),c=[...t.children],w=c[0].offsetWidth+8,k=Math.round(t.scrollLeft/w),end=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;
