@@ -18,7 +18,7 @@ ART_XA = r""" p=>{/*xaalys*/const e=shade(p.c,.28),d=shade(p.c,.46),h=(f,l,r)=>f
 TITRE = 'Xaalys'
 ENCRE = '[.0825,2.473]'  # largeur de « Xaalys » en em, Newsreader Light Italic (mesurée dans le navigateur)
 
-P_FR = (" {t:'Xaalys',x:'xaalys',ag:'Xaalys',k:'Fintech · Ados',y:'2018 → 2021',c:'#2A5D9C',p:'#CFE6F7',on:'#F3F1EA',a:'#CFE6F7',b:'#3BB4F2',"
+P_FR = (" {t:'Xaalys',x:'xaalys',ag:'Xaalys',k:'Fintech · Ados',y:'2018 → 2022',c:'#2A5D9C',p:'#CFE6F7',on:'#F3F1EA',a:'#CFE6F7',b:'#3BB4F2',"
         "d:'La néobanque des 12–17 ans et de leurs parents, enfin désirable.',lead:'Ton argent, tes règles.',"
         "ctx:'Une néobanque pour les 12–17 ans et leurs parents : deux utilisateurs, un cadre bancaire réglementé, une cible à garder engagée. Faire une app qu’un ado a envie d’ouvrir et qu’un parent recommande.',"
         "enj:[['Rejoindre','Ouvrir un compte ado sans se perdre'],['Vivre','Le solde, la carte, les projets'],['Partager','Cagnottes, famille et badges'],['Grandir','Le parent valide, l’ado décide, jusqu’à 18 ans']],"
